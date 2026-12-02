@@ -79,14 +79,14 @@
 </section>
 
 <section class="card" id="c3">
-  <div class="bar"><span class="no">3</span><b>시청 기록 파일 받는 법</b><span>— 구글 공식 도움말 기준</span></div>
+  <div class="bar"><span class="no">3</span><b>시청 기록 파일 받는 법</b><span>— 메뉴 이름은 바뀔 수 있어요</span></div>
   <div class="body">
     <ol class="steps">
-      <li><a href="https://takeout.google.com/">Google 테이크아웃</a>에 로그인 → 선택된 제품을 모두 해제하고 <b>YouTube 및 YouTube Music</b>만 고르기</li>
-      <li>그 안의 데이터 선택에서 <b>기록</b>만 남기기 (형식은 HTML·JSON 둘 다 이 페이지가 읽어요)</li>
-      <li>내보내기 만들기 → 메일로 온 링크에서 받기 → 압축을 풀고 <b>시청 기록(watch-history)</b> 파일을 위 칸에 넣기</li>
+      <li><a href="https://takeout.google.com/">Google 테이크아웃</a>에 로그인 → 선택된 제품을 모두 해제하고 <b>YouTube 및 YouTube Music</b>만 체크</li>
+      <li><b>모든 YouTube 데이터 포함됨</b> 버튼에서 모두 해제 후 <b>기록</b>만 남기기 (‘여러 형식’에서 기록 형식은 HTML·JSON 아무거나 이 페이지가 읽어요)</li>
+      <li>다음 단계 → 이메일로 다운로드 링크 전송 → 내보내기 생성 → 메일 링크에서 받기 → 압축을 풀고 <b>시청 기록 파일</b>을 위 칸에 넣기 (한국어 계정은 「시청 기록.json·.html」, 영어 계정은 「watch-history」일 수 있어요)</li>
     </ol>
-    <p class="small">보관 파일을 만드는 데 시간이 걸릴 수 있어요. 다운로드해도 구글 서버의 데이터는 지워지지 않아요(<a href="https://support.google.com/accounts/answer/3024190?hl=ko">Google 데이터 다운로드 방법</a>). 기록 파일에는 내가 본 영상이 모두 들어 있으니 다른 사람에게 보내지 마세요.</p>
+    <p class="small">메뉴 이름은 구글이 바꿀 수 있어요. 화면과 다르면 ‘YouTube’ 항목을 찾아 주세요. 보관 파일을 만드는 데 시간이 걸릴 수 있고, 메일의 링크는 약 7일 뒤 만료돼요. 다운로드해도 구글 서버의 데이터는 지워지지 않아요(<a href="https://support.google.com/accounts/answer/3024190?hl=ko">Google 데이터 다운로드 방법</a>). 기록 파일에는 내가 본 영상이 모두 들어 있으니 다른 사람에게 보내지 마세요.</p>
   </div>
 </section>
 
@@ -128,7 +128,7 @@
   }
   function load(text) {
     const r = K.parseHistory(text);
-    if (!r.entries.length) { $('msg').textContent = r.format === 'bad-json' ? 'JSON 파일을 읽지 못했어요.' : '시청 기록을 찾지 못했어요. watch-history 파일인지 확인해 주세요.'; return; }
+    if (!r.entries.length) { $('msg').textContent = r.format === 'bad-json' ? 'JSON 파일을 읽지 못했어요.' : '시청 기록을 찾지 못했어요. 시청 기록(watch-history) 파일인지 확인해 주세요.'; return; }
     entries = r.entries; isSample = false;
     const years = entries.map(e => e.time.getFullYear()); const latest = Math.max(...years);
     if ([...$('year').options].some(o => +o.value === latest)) $('year').value = latest;
