@@ -1,0 +1,8 @@
+{
+  "name": "watch-recap-maker",
+  "version": "1.0.0",
+  "description": "나만의 시청 리캡. 유튜브 리캡이 안 뜰 때 공식 조건으로 진단하고, 구글 테이크아웃 시청 기록 파일(JSON·HTML)로 리캡 카드를 브라우저 안에서 만드는 정적 페이지.",
+  "license": "MIT",
+  "private": true,
+  "scripts": { "test": "TZ=Asia/Seoul node --test test/kit.test.js" }
+}

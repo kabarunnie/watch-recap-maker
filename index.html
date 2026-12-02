@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나만의 시청 리캡 — 리캡 안 뜰 때 진단 · AI머니</title>
+<meta name="description" content="유튜브 리캡이 안 뜰 때 공식 조건 7가지로 이유를 찾아 주고, 구글 테이크아웃 시청 기록 파일로 나만의 리캡 카드를 만들어 줘요. 파일은 내 브라우저 안에서만 읽어요. 설치·가입·결제 없음.">
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg:#F6ECE1; --paper:#FFFBF6; --ink:#1A1917; --muted:#6A6158; --line:#D6C4B0; --rule:#E8DACB; --coral:#A94832; --coral2:#C9644C; --soft:#FCF6EE; --sage:#4E6A55; --sageT:#E3EADF; --bad:#9A3B33; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
+  .kicker { display:inline-block; background:var(--coral); color:#FFFBF6; font-weight:700; font-size:13px; padding:3px 10px; border-radius:6px; margin:0 0 10px; }
+  h1 { font-size: 32px; margin: 0 0 6px; letter-spacing:-0.6px; line-height:1.25; }
+  .lead { margin: 0; color: var(--muted); }
+  .card { background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px; margin: 22px 0; overflow: hidden; }
+  .card .bar { display:flex; gap:8px; align-items:center; padding: 12px 18px; border-bottom: 1px solid var(--rule); background: var(--soft); color: var(--muted); font-size: 13px; flex-wrap: wrap; }
+  .card .bar b { color: var(--ink); font-size: 15px; }
+  .no { background: var(--coral); color:#FFFBF6; border-radius: 50%; width: 24px; height: 24px; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; }
+  .body { padding: 16px 18px 20px; }
+  .q { display:flex; gap:10px; align-items:center; justify-content:space-between; padding: 10px 0; border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
+  .q span { flex: 1 1 320px; }
+  .yn button { font: inherit; font-weight:700; border:1.5px solid var(--line); background:#fff; color:var(--ink); border-radius: 999px; padding: 5px 16px; cursor:pointer; margin-left: 6px; }
+  .yn button[aria-pressed=true] { background: var(--ink); color:#FFFBF6; border-color: var(--ink); }
+  #diag { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--sageT); }
+  #diag.bad { background: #FBEAE2; }
+  #diag ul { margin: 6px 0 0; padding-left: 20px; }
+  button.act { font: inherit; font-weight: 800; background: var(--coral); color: #FFFBF6; border: 0; border-radius: 10px; padding: 11px 18px; cursor: pointer; margin: 8px 8px 0 0; }
+  button.ghost { background: transparent; color: var(--coral); border: 1.5px solid var(--coral); }
+  .drop { border: 2px dashed var(--line); border-radius: 14px; padding: 22px; text-align:center; background:#fff; }
+  .drop.on { border-color: var(--coral2); background: #FFF6F1; }
+  .row { display:flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+  .row label { font-weight:700; font-size:14px; } .row input, .row select { font: inherit; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; }
+  #out { margin-top: 14px; } #out svg { width: 100%; max-width: 540px; height: auto; display:block; margin: 0 auto; border-radius: 12px; }
+  .small { font-size: 13px; color: var(--muted); }
+  .notice { background:#FBEAE2; border:1.5px solid var(--coral2); border-radius:12px; padding: 12px 16px; margin: 18px 0; font-size: 14px; }
+  ol.steps { margin: 0; padding-left: 20px; } ol.steps li { margin: 6px 0; }
+  code { font-family: "D2Coding",ui-monospace,Menlo,monospace; font-size: 13px; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+  a { color: var(--coral); } footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="kicker">AI머니 · 무료 체험판</span>
+  <h1>나만의 시청 리캡</h1>
+  <p class="lead">유튜브 리캡이 안 뜰 때 <b>공식 조건 7가지</b>로 이유를 찾아 주고, 내 <b>시청 기록 파일</b>로 나만의 리캡 카드를 만들어 줘요. <b>파일은 내 브라우저 안에서만 읽고, 어디로도 보내지 않아요.</b></p>
+</header>
+
+<div class="notice">YouTube와 관계없는 개인 제작물이에요. 진짜 리캡은 유튜브 앱 프로필 탭이나 <a href="https://www.youtube.com/recap">youtube.com/recap</a>에서 봐요. 이 페이지는 AI 없이 기록 파일을 세어 보는 간단한 도구예요.</div>
+
+<section class="card" id="c1">
+  <div class="bar"><span class="no">1</span><b>리캡이 안 뜰 때 진단</b><span>— 공식 도움말의 조건 7가지</span></div>
+  <div class="body">
+    <div id="qs"></div>
+    <div id="diag">위 질문에 예/아니요를 눌러 주세요.</div>
+    <p class="small">근거: <a href="https://support.google.com/youtube/answer/16723638?hl=ko">YouTube 고객센터 「YouTube Recap 확인 및 공유하기」</a> (2026-12-02 확인). 2026 리캡은 12월 1일부터 약 한 달 제공돼요.</p>
+  </div>
+</section>
+
+<section class="card" id="c2">
+  <div class="bar"><span class="no">2</span><b>내 기록으로 나만의 리캡</b><span>— 시청 기록 파일(.json·.html)</span></div>
+  <div class="body">
+    <div class="drop" id="drop">
+      <b>시청 기록 파일을 여기에 끌어 놓거나</b><br>
+      <input type="file" id="file" accept=".json,.html,.htm,application/json,text/html">
+      <p class="small" style="margin:8px 0 0">파일이 없으면 아래 「예시로 보기」를 눌러 보세요.</p>
+    </div>
+    <div class="row">
+      <div><label for="year">연도</label><br><select id="year"></select></div>
+      <div><label for="name">이름(선택)</label><br><input id="name" maxlength="10" placeholder="예: 경환"></div>
+    </div>
+    <button class="act ghost" id="sampleBtn" type="button">예시로 보기</button>
+    <button class="act" id="pngBtn" type="button">카드 PNG 저장</button>
+    <p class="small" id="msg"></p>
+    <div id="out"></div>
+  </div>
+</section>
+
+<section class="card" id="c3">
+  <div class="bar"><span class="no">3</span><b>시청 기록 파일 받는 법</b><span>— 구글 공식 도움말 기준</span></div>
+  <div class="body">
+    <ol class="steps">
+      <li><a href="https://takeout.google.com/">Google 테이크아웃</a>에 로그인 → 선택된 제품을 모두 해제하고 <b>YouTube 및 YouTube Music</b>만 고르기</li>
+      <li>그 안의 데이터 선택에서 <b>기록</b>만 남기기 (형식은 HTML·JSON 둘 다 이 페이지가 읽어요)</li>
+      <li>내보내기 만들기 → 메일로 온 링크에서 받기 → 압축을 풀고 <b>시청 기록(watch-history)</b> 파일을 위 칸에 넣기</li>
+    </ol>
+    <p class="small">보관 파일을 만드는 데 시간이 걸릴 수 있어요. 다운로드해도 구글 서버의 데이터는 지워지지 않아요(<a href="https://support.google.com/accounts/answer/3024190?hl=ko">Google 데이터 다운로드 방법</a>). 기록 파일에는 내가 본 영상이 모두 들어 있으니 다른 사람에게 보내지 마세요.</p>
+  </div>
+</section>
+
+<footer>
+  만든 곳: AI머니(@aisuwang) · <a href="https://github.com/kabarunnie/watch-recap-maker">소스 (MIT)</a> · YouTube·Google과 관계없는 개인 제작물이에요.
+</footer>
+</div>
+<script src="kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const ans = {};
+  for (const q of K.QUESTIONS) {
+    const d = document.createElement('div'); d.className = 'q';
+    d.innerHTML = '<span></span><span class="yn"><button type="button" data-v="1" aria-pressed="false">예</button><button type="button" data-v="0" aria-pressed="false">아니요</button></span>';
+    d.firstChild.textContent = q.q; d.dataset.id = q.id; $('qs').appendChild(d);
+  }
+  $('qs').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return; const row = b.closest('.q');
+    ans[row.dataset.id] = b.dataset.v === '1';
+    for (const x of row.querySelectorAll('button')) x.setAttribute('aria-pressed', x === b);
+    const r = K.diagnose(ans), box = $('diag'); box.textContent = '';
+    const h = document.createElement('b'); const ul = document.createElement('ul');
+    if (r.fails.length) { box.className = 'bad'; h.textContent = '이것 때문일 수 있어요 (' + r.fails.length + '개)'; for (const f of r.fails) { const li = document.createElement('li'); li.textContent = f.why; ul.appendChild(li); } }
+    else if (r.unknown.length) { box.className = ''; h.textContent = '지금까지는 조건이 맞아요. 남은 질문 ' + r.unknown.length + '개도 눌러 주세요'; }
+    else { box.className = ''; h.textContent = '조건은 모두 맞아요. 이렇게 열어 보세요'; for (const w of r.ways) { const li = document.createElement('li'); li.textContent = w; ul.appendChild(li); } }
+    box.appendChild(h); box.appendChild(ul);
+  };
+
+  const now = new Date(); for (let y = now.getFullYear(); y >= now.getFullYear() - 5; y--) { const o = document.createElement('option'); o.value = y; o.textContent = y + '년'; $('year').appendChild(o); }
+  let entries = null, isSample = false, lastSVG = '';
+  function render() {
+    if (!entries) return;
+    const s = K.summarize(entries, +$('year').value);
+    lastSVG = K.toCardSVG(s, { name: $('name').value.trim(), sample: isSample });
+    $('out').innerHTML = lastSVG;
+    $('msg').textContent = s.total ? (isSample ? '예시 데이터(가상의 채널) ' : '') + s.year + '년 시청 ' + s.total + '편을 셌어요.' : s.year + '년 기록이 없어요. 연도를 바꿔 보세요.';
+  }
+  function load(text) {
+    const r = K.parseHistory(text);
+    if (!r.entries.length) { $('msg').textContent = r.format === 'bad-json' ? 'JSON 파일을 읽지 못했어요.' : '시청 기록을 찾지 못했어요. watch-history 파일인지 확인해 주세요.'; return; }
+    entries = r.entries; isSample = false;
+    const years = entries.map(e => e.time.getFullYear()); const latest = Math.max(...years);
+    if ([...$('year').options].some(o => +o.value === latest)) $('year').value = latest;
+    render();
+  }
+  $('file').onchange = e => { const f = e.target.files[0]; if (f) f.text().then(load); };
+  const dz = $('drop');
+  dz.ondragover = e => { e.preventDefault(); dz.classList.add('on'); }; dz.ondragleave = () => dz.classList.remove('on');
+  dz.ondrop = e => { e.preventDefault(); dz.classList.remove('on'); const f = e.dataTransfer.files[0]; if (f) f.text().then(load); };
+  $('sampleBtn').onclick = () => { entries = K.parseHistory(JSON.stringify(K.sample(+$('year').value))).entries; isSample = true; render(); };
+  $('year').onchange = () => { if (isSample) $('sampleBtn').onclick(); else render(); };
+  $('name').oninput = render;
+  $('pngBtn').onclick = () => {
+    if (!lastSVG) { $('msg').textContent = '먼저 파일을 넣거나 예시로 보기를 눌러 주세요.'; return; }
+    const img = new Image(); const url = URL.createObjectURL(new Blob([lastSVG], { type: 'image/svg+xml' }));
+    img.onload = () => {
+      const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; c.getContext('2d').drawImage(img, 0, 0, 1080, 1350); URL.revokeObjectURL(url);
+      c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = '나의-시청-리캡.png'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 1500); $('msg').textContent = 'PNG 저장: 1080×1350'; }, 'image/png');
+    };
+    img.src = url;
+  };
+})();
+</script>
+</body>
+</html>
