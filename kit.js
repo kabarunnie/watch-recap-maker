@@ -154,7 +154,7 @@
     o.push(`<rect x="124" y="300" width="${Math.min(800, 70 * [...nickname(s)].length)}" height="8" fill="${C.coral}"/>`);
     o.push(T(124, 372, s.total ? `가장 많이 본 시간 ${s.peakHour}시 · ${s.topWeekday}요일 · ${s.topMonth}월` : '시청 기록 파일을 넣어 주세요', 34, 600, C.ct));
     const stats = [[String(s.total), '편 시청'], [String(s.activeDays), '일 동안'], [String(s.streak), '일 연속'], [String(s.channels), '개 채널']];
-    stats.forEach(([n, l], i) => { const x = 124 + i * 214; o.push(T(x, 540, n, 72, 800, C.ink)); o.push(T(x, 588, l, 30, 500, C.mut)); });
+    stats.forEach(([n, l], i) => { const x = 124 + i * 214; o.push(T(x, 540, n, 72, 800, C.ink)); o.push(T(x, 592, l, 34, 500, C.mut)); });
     o.push(T(124, 690, '많이 본 채널', 34, 700, C.ink));
     s.topChannels.slice(0, 5).forEach((c, i) => {
       const y = 760 + i * 72;
